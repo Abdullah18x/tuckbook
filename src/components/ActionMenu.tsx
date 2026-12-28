@@ -1,8 +1,10 @@
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
+import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
 import { Icon, type IconName } from '@/components/Icon';
+import { rise } from '@/motion/motion';
 import { useTheme } from '@/theme/ThemeProvider';
 
 type Action = { label: string; detail?: string; icon: IconName; onPress: () => void };
@@ -16,7 +18,7 @@ export function ActionMenu({ title, actions, onClose }: Props) {
     <Modal visible transparent animationType="fade" onRequestClose={onClose}>
       <View style={styles.backdrop}>
         <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} style={StyleSheet.absoluteFill} />
-        <View
+        <Animated.View entering={rise}
           accessibilityViewIsModal
           accessibilityRole="menu"
           accessibilityLabel={title}
@@ -40,7 +42,7 @@ export function ActionMenu({ title, actions, onClose }: Props) {
               </View>
             </Pressable>
           ))}
-        </View>
+        </Animated.View>
       </View>
     </Modal>
   );

@@ -1,8 +1,10 @@
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import Svg, { Circle } from 'react-native-svg';
 
 import { AppText } from '@/components/AppText';
+import { swift } from '@/motion/motion';
 import { useTheme } from '@/theme/ThemeProvider';
 import type { Pastel } from '@/theme/tokens';
 
@@ -32,6 +34,16 @@ export function Rings() {
   );
 }
 
+function Progress({ value }: { value: number }) {
+  const { colors } = useTheme();
+  const shown = useSharedValue(value);
+  useEffect(() => {
+    shown.set(withTiming(value, swift));
+  }, [shown, value]);
+  const width = useAnimatedStyle(() => ({ width: `${shown.get() * 100}%` }));
+  return <Animated.View style={[styles.fill, { backgroundColor: colors.onPastel }, width]} />;
+}
+
 /** Pastel card with the ring pattern that leads each section. */
 export function HeroCard({ color, title, body, tag, progress, children }: Props) {
   const { colors } = useTheme();
@@ -51,7 +63,7 @@ export function HeroCard({ color, title, body, tag, progress, children }: Props)
       <AppText color={colors.onPastel}>{body}</AppText>
       {progress === undefined ? null : (
         <View style={styles.track}>
-          <View style={[styles.fill, { width: `${progress * 100}%`, backgroundColor: colors.onPastel }]} />
+          <Progress value={progress} />
         </View>
       )}
       {children}

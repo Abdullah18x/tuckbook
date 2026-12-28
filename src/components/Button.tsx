@@ -1,6 +1,7 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { AppText } from '@/components/AppText';
+import { PressScale } from '@/motion/PressScale';
 import { useTheme } from '@/theme/ThemeProvider';
 
 type Props = {
@@ -35,19 +36,19 @@ export function Button({
     pastelLight: { background: '#FFFFFF', text: colors.onPastel },
   };
   return (
-    <Pressable
+    <PressScale
       accessibilityRole="button"
       accessibilityLabel={name}
       aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
-      style={({ pressed }) => [
+      style={[
         styles.base,
         styles[size],
         {
           backgroundColor: looks[kind].background,
           boxShadow: disabled ? undefined : colors.buttonShadow,
-          opacity: pressed || disabled ? 0.6 : 1,
+          opacity: disabled ? 0.6 : 1,
         },
       ]}>
       <AppText
@@ -55,7 +56,7 @@ export function Button({
         color={looks[kind].text}>
         {label}
       </AppText>
-    </Pressable>
+    </PressScale>
   );
 }
 

@@ -9,6 +9,7 @@ import { ReminderNotice } from '@/components/ReminderNotice';
 import { RoundButton } from '@/components/RoundButton';
 import { Screen } from '@/components/Screen';
 import { TaskRow } from '@/components/TaskRow';
+import { Glide } from '@/motion/Glide';
 import { type AgendaItem, buildAgenda, type Headline, pickHeadline } from '@/tasks/agenda';
 import { formatTime, relativeDay, toTime } from '@/tasks/schedule';
 import { usePlanner } from '@/planner/PlannerProvider';
@@ -54,53 +55,57 @@ export default function TodayScreen() {
       {overdue.length > 0 ? (
         <Group title="Still to do">
           {overdue.map((item) => (
-            <TaskRow
-              key={item.task.id}
-              title={item.task.title}
-              detail={day(item)}
-              done={item.done}
-              onToggle={() => toggle(item)}
-              onOpen={() => open(item)}
-            />
+            <Glide key={item.task.id}>
+              <TaskRow
+                title={item.task.title}
+                detail={day(item)}
+                done={item.done}
+                onToggle={() => toggle(item)}
+                onOpen={() => open(item)}
+              />
+            </Glide>
           ))}
         </Group>
       ) : null}
       {todaysClasses.length > 0 ? (
         <Group title="Routines">
           {todaysClasses.map((item) => (
-            <TaskRow
-              key={`${item.id}-${item.time}`}
-              title={item.title}
-              detail={formatTime(item.time)}
-              note={item.room}
-              onOpen={() => router.push({ pathname: '/class', params: { id: String(item.id) } })}
-            />
+            <Glide key={`${item.id}-${item.time}`}>
+              <TaskRow
+                title={item.title}
+                detail={formatTime(item.time)}
+                note={item.room}
+                onOpen={() => router.push({ pathname: '/class', params: { id: String(item.id) } })}
+              />
+            </Glide>
           ))}
         </Group>
       ) : null}
       {due.length > 0 ? (
         <Group title="Tasks" detail={`${due.filter((item) => item.done).length} of ${due.length} done`}>
           {due.map((item) => (
-            <TaskRow
-              key={item.task.id}
-              title={item.task.title}
-              detail={formatTime(item.task.time)}
-              done={item.done}
-              onToggle={() => toggle(item)}
-              onOpen={() => open(item)}
-            />
+            <Glide key={item.task.id}>
+              <TaskRow
+                title={item.task.title}
+                detail={formatTime(item.task.time)}
+                done={item.done}
+                onToggle={() => toggle(item)}
+                onOpen={() => open(item)}
+              />
+            </Glide>
           ))}
         </Group>
       ) : null}
       {upcoming.length > 0 ? (
         <Group title="Coming up">
           {upcoming.map((item) => (
-            <TaskRow
-              key={item.task.id}
-              title={item.task.title}
-              detail={`${day(item)}, ${formatTime(item.task.time)}`}
-              onOpen={() => open(item)}
-            />
+            <Glide key={item.task.id}>
+              <TaskRow
+                title={item.task.title}
+                detail={`${day(item)}, ${formatTime(item.task.time)}`}
+                onOpen={() => open(item)}
+              />
+            </Glide>
           ))}
         </Group>
       ) : null}

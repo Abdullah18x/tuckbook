@@ -31,6 +31,7 @@ These are test builds, signed with the public test key that comes with React Nat
 
 - `src/app`: screens and navigation
 - `src/components`: shared interface pieces
+- `src/motion`: the app's animations and how long they take. All are about 0.2 seconds or less, and are skipped when the phone is set to reduce motion.
 - `src/theme`: colors, fonts and light or dark mode
 - `src/tasks`: repeat rules, date helpers and the task form
 - `src/classes`: routines on the timetable, their form and layout. They began as classes with a room, and the code and database keep those names

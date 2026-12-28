@@ -1,7 +1,10 @@
 import type { ReactNode } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet } from 'react-native';
+import Animated from 'react-native-reanimated';
 
 import { AppText } from '@/components/AppText';
+import { PressScale } from '@/motion/PressScale';
+import { rise } from '@/motion/motion';
 import { useTheme } from '@/theme/ThemeProvider';
 
 type PickerFieldProps = {
@@ -18,14 +21,15 @@ type PickerFieldProps = {
 export function PickerField({ label, value, onPress, name = label, tone = 'card' }: PickerFieldProps) {
   const { colors } = useTheme();
   return (
-    <Pressable
+    <PressScale
+      to={0.97}
       accessibilityRole="button"
       accessibilityLabel={`${name}, ${value}`}
       onPress={onPress}
-      style={({ pressed }) => [styles.field, { backgroundColor: colors[tone], opacity: pressed ? 0.6 : 1 }]}>
+      style={[styles.field, { backgroundColor: colors[tone] }]}>
       <AppText variant="caption">{label}</AppText>
       <AppText variant="heading">{value}</AppText>
-    </Pressable>
+    </PressScale>
   );
 }
 
@@ -43,12 +47,12 @@ export function Popup({ title, onClose, children }: PopupProps) {
           onPress={onClose}
           style={StyleSheet.absoluteFill}
         />
-        <View accessibilityViewIsModal style={[styles.popup, { backgroundColor: colors.card }]}>
+        <Animated.View entering={rise} accessibilityViewIsModal style={[styles.popup, { backgroundColor: colors.card }]}>
           <AppText variant="heading" accessibilityRole="header">
             {title}
           </AppText>
           {children}
-        </View>
+        </Animated.View>
       </ScrollView>
     </Modal>
   );

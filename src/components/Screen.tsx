@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
+import { LayoutAnimationConfig } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/AppText';
@@ -44,7 +45,8 @@ export function Screen({ title, subtitle, left, right, hasTabBar = false, toolba
           {right}
         </View>
         {toolbar ? <View style={[styles.toolbar, { backgroundColor: colors.ground }]}>{toolbar}</View> : null}
-        {children}
+        {/* What is there from the start arrives with the screen. Only later changes fade in. */}
+        <LayoutAnimationConfig skipEntering>{children}</LayoutAnimationConfig>
       </ScrollView>
     </KeyboardAvoidingView>
   );

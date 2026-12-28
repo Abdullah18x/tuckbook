@@ -8,7 +8,7 @@ export default function TabsLayout() {
   return (
     <Tabs
       tabBar={(props) => <FloatingTabBar {...props} />}
-      screenOptions={{ headerShown: false, sceneStyle: { backgroundColor: colors.ground } }}>
+      screenOptions={{ headerShown: false, animation: 'shift', sceneStyle: { backgroundColor: colors.ground } }}>
       <Tabs.Screen name="index" />
       <Tabs.Screen name="timetable" />
       <Tabs.Screen name="notes" />

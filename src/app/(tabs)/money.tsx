@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { ActionMenu } from '@/components/ActionMenu';
 import { AppText } from '@/components/AppText';
@@ -12,6 +12,7 @@ import { AccountsCard } from '@/money/AccountsCard';
 import { AnalyticsSection } from '@/money/AnalyticsSection';
 import { formatMoney } from '@/money/currencies';
 import { type Debt, debtTitle } from '@/money/money';
+import { PressScale } from '@/motion/PressScale';
 import { usePlanner } from '@/planner/PlannerProvider';
 import { relativeDay } from '@/tasks/schedule';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -102,11 +103,12 @@ function DebtCard({ debt }: { debt: Debt }) {
   const amount = formatMoney(debt.amount, debt.currency);
   const tag = debt.settledOn ? `Settled ${relativeDay(debt.settledOn, today).toLowerCase()}` : debt.reason;
   return (
-    <Pressable
+    <PressScale
+      to={0.97}
       accessibilityRole="button"
       accessibilityLabel={['Edit', debtTitle(debt), amount, tag].filter(Boolean).join(', ')}
       onPress={() => router.push({ pathname: '/money-entry', params: { debt: String(debt.id) } })}
-      style={({ pressed }) => [styles.debt, { backgroundColor: colors.card, opacity: pressed ? 0.6 : 1 }]}>
+      style={[styles.debt, { backgroundColor: colors.card }]}>
       <AppText variant="caption">{debtTitle(debt)}</AppText>
       <AppText variant="hero" numberOfLines={1} adjustsFontSizeToFit style={styles.debtAmount}>
         {amount}
@@ -118,7 +120,7 @@ function DebtCard({ debt }: { debt: Debt }) {
           </AppText>
         </View>
       ) : null}
-    </Pressable>
+    </PressScale>
   );
 }
 

@@ -11,6 +11,7 @@ import { AddRow, ItemRow, ItemTable } from '@/food/ItemTable';
 import { LevelDot } from '@/food/LevelDot';
 import { type Bought, suggestGroceries, withoutBought } from '@/food/stock';
 import { useAttempt } from '@/food/useAttempt';
+import { Glide } from '@/motion/Glide';
 import { usePlanner } from '@/planner/PlannerProvider';
 import { useTheme } from '@/theme/ThemeProvider';
 
@@ -42,9 +43,11 @@ export function GroceryList() {
       <ItemTable last="Bought">
         <AddRow onAdd={(item) => run(() => saveGrocery(item))} />
         {groceries.map((item) => (
-          <ItemRow key={item.id} item={item} onOpen={() => openItem(item.id)}>
-            <TickBox label={item.title} done={false} onToggle={() => buy(item.id)} />
-          </ItemRow>
+          <Glide key={item.id}>
+            <ItemRow item={item} onOpen={() => openItem(item.id)}>
+              <TickBox label={item.title} done={false} onToggle={() => buy(item.id)} />
+            </ItemRow>
+          </Glide>
         ))}
       </ItemTable>
       {groceries.length === 0 && justBought.length === 0 ? (
@@ -78,9 +81,11 @@ export function GroceryList() {
         <>
           <ItemTable title="Moved to your stock" last="Bought">
             {justBought.map((bought) => (
-              <ItemRow key={bought.purchaseId} item={bought.grocery} done onOpen={() => openStock(bought.stockId)}>
-                <TickBox label={bought.grocery.title} done onToggle={() => undo(bought)} />
-              </ItemRow>
+              <Glide key={bought.purchaseId}>
+                <ItemRow item={bought.grocery} done onOpen={() => openStock(bought.stockId)}>
+                  <TickBox label={bought.grocery.title} done onToggle={() => undo(bought)} />
+                </ItemRow>
+              </Glide>
             ))}
           </ItemTable>
           <AppText variant="caption">Ticked something by mistake? Tap the tick to put it back.</AppText>

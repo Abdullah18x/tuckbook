@@ -7,7 +7,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { SQLiteProvider } from 'expo-sqlite';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { AppText } from '@/components/AppText';
@@ -43,7 +43,14 @@ function Navigator() {
   return (
     <>
       <StatusBar style={isDark ? 'light' : 'dark'} />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.ground } }} />
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          // Quicker than Android's own, which takes almost half a second.
+          animation: Platform.OS === 'android' ? 'fade_from_bottom' : 'default',
+          contentStyle: { backgroundColor: colors.ground },
+        }}
+      />
     </>
   );
 }

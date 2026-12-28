@@ -7,6 +7,7 @@ import { HeroCard } from '@/components/HeroCard';
 import { RoundButton } from '@/components/RoundButton';
 import { Screen } from '@/components/Screen';
 import { WeekStrip } from '@/components/WeekStrip';
+import { Glide } from '@/motion/Glide';
 import { usePlanner } from '@/planner/PlannerProvider';
 import { type DateKey, formatTime, occursOn, relativeDay, toTime } from '@/tasks/schedule';
 
@@ -60,13 +61,15 @@ export default function TimetableScreen() {
         />
       }>
       <WeekStrip value={day} today={today} onChange={(next) => setPicked(next === today ? null : next)} />
-      {items.length > 0 ? (
-        <DayGrid items={items} now={day === today ? time : undefined} />
-      ) : classes.length === 0 ? (
-        <HeroCard color="sky" title="No routines yet" body="Add a class, a workout or anything else you do regularly." />
-      ) : (
-        <HeroCard color="sky" title="A free day" body="No routines or tasks are planned." />
-      )}
+      <Glide key={day}>
+        {items.length > 0 ? (
+          <DayGrid items={items} now={day === today ? time : undefined} />
+        ) : classes.length === 0 ? (
+          <HeroCard color="sky" title="No routines yet" body="Add a class, a workout or anything else you do regularly." />
+        ) : (
+          <HeroCard color="sky" title="A free day" body="No routines or tasks are planned." />
+        )}
+      </Glide>
     </Screen>
   );
 }

@@ -1,6 +1,7 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
+import { PressScale } from '@/motion/PressScale';
 import { useTheme } from '@/theme/ThemeProvider';
 import type { Pastel } from '@/theme/tokens';
 
@@ -31,7 +32,7 @@ export function ChoiceChips<T extends string>({
       {options.map((option) => {
         const selected = option.value === value;
         return (
-          <Pressable
+          <PressScale
             key={option.value}
             accessibilityRole="radio"
             aria-checked={selected}
@@ -44,7 +45,7 @@ export function ChoiceChips<T extends string>({
             <AppText variant="label" color={selected ? colors.onPastel : colors.ink}>
               {option.label}
             </AppText>
-          </Pressable>
+          </PressScale>
         );
       })}
     </View>

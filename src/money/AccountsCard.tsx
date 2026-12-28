@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Rings } from '@/components/HeroCard';
@@ -7,6 +7,7 @@ import { groupByCurrency } from '@/money/analytics';
 import { colorOf } from '@/money/colors';
 import { formatMoney, getCurrency } from '@/money/currencies';
 import type { Account } from '@/money/money';
+import { PressScale } from '@/motion/PressScale';
 import { useTheme } from '@/theme/ThemeProvider';
 
 /** Every account, with a total for each currency that has more than one. */
@@ -63,11 +64,12 @@ function AccountTile({ account }: { account: Account }) {
   const { colors } = useTheme();
   const balance = formatMoney(account.balance, account.currency);
   return (
-    <Pressable
+    <PressScale
+      to={0.97}
       accessibilityRole="button"
       accessibilityLabel={`Edit ${account.name}, ${balance}`}
       onPress={() => router.push({ pathname: '/account', params: { id: String(account.id) } })}
-      style={({ pressed }) => [styles.tile, { opacity: pressed ? 0.6 : 1 }]}>
+      style={styles.tile}>
       <View style={[styles.stripe, { backgroundColor: colorOf(account) }]} />
       <AppText variant="caption" numberOfLines={1} color={colors.onPastel}>
         {account.name}
@@ -80,7 +82,7 @@ function AccountTile({ account }: { account: Account }) {
         style={{ fontSize: Math.min(17, ROOM / balance.length) }}>
         {balance}
       </AppText>
-    </Pressable>
+    </PressScale>
   );
 }
 

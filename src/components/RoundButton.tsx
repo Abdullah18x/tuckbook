@@ -1,6 +1,7 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
 
 import { Icon, type IconName } from '@/components/Icon';
+import { PressScale } from '@/motion/PressScale';
 import { useTheme } from '@/theme/ThemeProvider';
 
 type Props = {
@@ -19,22 +20,23 @@ export function RoundButton({ icon, label, onPress, filled = false, danger = fal
   const { colors } = useTheme();
   const ink = danger ? colors.danger : colors.ink;
   return (
-    <Pressable
+    <PressScale
+      to={0.9}
       accessibilityRole="button"
       accessibilityLabel={label}
       aria-disabled={disabled}
       disabled={disabled}
       onPress={onPress}
-      style={({ pressed }) => [
+      style={[
         styles.button,
         {
           backgroundColor: filled ? colors.night : colors[tone],
           boxShadow: disabled ? undefined : colors.buttonShadow,
-          opacity: pressed || disabled ? 0.4 : 1,
+          opacity: disabled ? 0.4 : 1,
         },
       ]}>
       <Icon name={icon} color={filled ? colors.onNight : ink} />
-    </Pressable>
+    </PressScale>
   );
 }
 

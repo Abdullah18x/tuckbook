@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
+import { StyleSheet } from 'react-native';
 
 import { ChoiceChips } from '@/components/ChoiceChips';
 import { RoundButton } from '@/components/RoundButton';
@@ -9,6 +10,7 @@ import { GroceryList } from '@/food/GroceryList';
 import { MealDay } from '@/food/MealDay';
 import { RecipeList } from '@/food/RecipeList';
 import { StockList } from '@/food/StockList';
+import { Glide } from '@/motion/Glide';
 import { usePlanner } from '@/planner/PlannerProvider';
 import type { DateKey } from '@/tasks/schedule';
 
@@ -55,12 +57,16 @@ export default function FoodScreen() {
         ) : undefined
       }>
       <ChoiceChips compact label="Food sections" color="pink" options={sections} value={section} onChange={setSection} />
-      {section === 'meals' ? (
-        <MealDay day={day} onDay={(next) => setPicked(next === today ? null : next)} />
-      ) : null}
-      {section === 'recipes' ? <RecipeList /> : null}
-      {section === 'stock' ? <StockList /> : null}
-      {section === 'groceries' ? <GroceryList /> : null}
+      <Glide key={section} style={styles.section}>
+        {section === 'meals' ? (
+          <MealDay day={day} onDay={(next) => setPicked(next === today ? null : next)} />
+        ) : null}
+        {section === 'recipes' ? <RecipeList /> : null}
+        {section === 'stock' ? <StockList /> : null}
+        {section === 'groceries' ? <GroceryList /> : null}
+      </Glide>
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({ section: { gap: 16 } });

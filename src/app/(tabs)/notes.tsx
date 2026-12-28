@@ -8,6 +8,7 @@ import { Problem } from '@/components/Form';
 import { HeroCard } from '@/components/HeroCard';
 import { RoundButton } from '@/components/RoundButton';
 import { Screen } from '@/components/Screen';
+import { Glide } from '@/motion/Glide';
 import { SwipeToDelete } from '@/notes/SwipeToDelete';
 import { findNotes, groupLabel, type Note, type NoteGroup, noteGroups, preview } from '@/notes/notes';
 import { usePlanner } from '@/planner/PlannerProvider';
@@ -78,7 +79,9 @@ export default function NotesScreen() {
             <AppText variant="caption">{search ? 'No notes match that search.' : 'No notes in this group.'}</AppText>
           ) : null}
           {found.map((note) => (
-            <NoteCard key={note.id} note={note} onDelete={() => remove(note.id)} />
+            <Glide key={note.id}>
+              <NoteCard note={note} onDelete={() => remove(note.id)} />
+            </Glide>
           ))}
         </>
       )}

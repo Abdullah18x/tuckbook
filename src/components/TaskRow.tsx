@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
-import { Icon } from '@/components/Icon';
+import { Tick } from '@/motion/Tick';
 import { useTheme } from '@/theme/ThemeProvider';
 
 type Props = {
@@ -27,15 +27,7 @@ export function TaskRow({ title, detail, note, done = false, onOpen, onToggle }:
           aria-checked={done}
           onPress={onToggle}
           style={styles.toggle}>
-          <View
-            style={[
-              styles.box,
-              done
-                ? { backgroundColor: colors.accent, borderColor: colors.accent }
-                : { borderColor: colors.grey },
-            ]}>
-            {done ? <Icon name="check" color={colors.onAccent} size={16} /> : null}
-          </View>
+          <Tick done={done} size={24} />
         </Pressable>
       ) : null}
       <Pressable
@@ -65,7 +57,6 @@ export function TaskRow({ title, detail, note, done = false, onOpen, onToggle }:
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', minHeight: 52 },
   toggle: { width: 48, minHeight: 48, marginLeft: -12, alignItems: 'center', justifyContent: 'center' },
-  box: { width: 24, height: 24, borderRadius: 12, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
   open: { flex: 1, minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 12 },
   words: { flex: 1, gap: 2, paddingVertical: 4 },
   title: { fontSize: 16 },
