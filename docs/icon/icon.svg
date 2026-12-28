@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="171 171 682 682">
+<rect width="1024" height="1024" fill="#1D1838"/><defs><clipPath id="book"><rect x="310" y="256" width="404" height="512" rx="70"/></clipPath></defs>
+<g clip-path="url(#book)">
+<rect x="310" y="256" width="404" height="512" rx="70" fill="#8B7AEE"/>
+<rect x="310" y="256" width="62" height="512" fill="#7665DC"/>
+<rect x="484" y="314" width="182" height="300" rx="36" transform="rotate(7 575 464)" fill="#F9BFD1"/>
+<rect x="414" y="328" width="204" height="300" rx="36" fill="#FADD84"/>
+<path d="M310 524a40 40 0 0 1 40-40h100c18 0 26 11 32 26a37 37 0 0 0 68 0c6-15 14-26 32-26h92a40 40 0 0 1 40 40v174a70 70 0 0 1-70 70H380a70 70 0 0 1-70-70z" fill="#B9ADF7"/>
+<path d="M310 524a40 40 0 0 1 40-40h22v284h-62z" fill="#A192F3"/>
+</g>
+</svg>
